@@ -1,0 +1,39 @@
+{
+  "name": "Simple DFA Example",
+  "states": [
+    {
+      "id": 0,
+      "label": "q0",
+      "initial": true,
+      "description": "Initial state"
+    },
+    {
+      "id": 1,
+      "label": "q1",
+      "description": "Intermediate state"
+    },
+    {
+      "id": 2,
+      "label": "q2",
+      "accept": true,
+      "description": "Accept state"
+    }
+  ],
+  "transitions": [
+    {
+      "from": 0,
+      "to": 1,
+      "label": "a"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "label": "b"
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "label": "a"
+    }
+  ]
+}

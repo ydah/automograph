@@ -1,0 +1,30 @@
+name: "NFA Example"
+states:
+  - id: 0
+    label: "Start"
+    initial: true
+    description: "Starting state"
+  - id: 1
+    label: "State 1"
+    description: "After 'a'"
+  - id: 2
+    label: "State 2"
+    description: "After 'b'"
+  - id: 3
+    label: "Accept"
+    accept: true
+    description: "Accepting state"
+
+transitions:
+  - from: 0
+    to: 1
+    label: "a"
+  - from: 0
+    to: 2
+    label: "b"
+  - from: 1
+    to: 3
+    label: "b"
+  - from: 2
+    to: 3
+    label: "a"

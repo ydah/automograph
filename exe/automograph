@@ -1,0 +1,148 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "optparse"
+require "json"
+require "yaml"
+require_relative "../lib/automograph"
+
+options = {
+  format: nil,  # Auto-detect
+  output: nil,
+  open: false,
+  direction: :LR,
+  show_description: true,
+  max_states: nil,
+  title: nil
+}
+
+parser = OptionParser.new do |opts|
+  opts.banner = "Usage: automograph INPUT_FILE [OPTIONS]"
+  opts.separator ""
+  opts.separator "Visualize automata and state machines in multiple formats"
+  opts.separator ""
+  opts.separator "Options:"
+
+  opts.on("-f", "--format FORMAT", %w[html mermaid graphviz plantuml dot puml],
+          "Output format (html, mermaid, graphviz, plantuml)") do |f|
+    options[:format] = f.to_sym
+  end
+
+  opts.on("-o", "--output FILE", "Output file (default: stdout)") do |f|
+    options[:output] = f
+  end
+
+  opts.on("--open", "Open in browser (HTML only)") do
+    options[:open] = true
+  end
+
+  opts.on("--direction DIR", %w[LR TB RL BT], "Layout direction (LR, TB, RL, BT)") do |d|
+    options[:direction] = d.to_sym
+  end
+
+  opts.on("--[no-]description", "Show state descriptions (default: true)") do |v|
+    options[:show_description] = v
+  end
+
+  opts.on("--max-states N", Integer, "Maximum states to display") do |n|
+    options[:max_states] = n
+  end
+
+  opts.on("--title TITLE", "Diagram title") do |t|
+    options[:title] = t
+  end
+
+  opts.on("-h", "--help", "Show this help") do
+    puts opts
+    exit
+  end
+
+  opts.on("-v", "--version", "Show version") do
+    puts "automograph #{Automograph::VERSION}"
+    exit
+  end
+
+  opts.separator ""
+  opts.separator "Examples:"
+  opts.separator "  automograph automaton.json -o diagram.html"
+  opts.separator "  automograph automaton.json -f graphviz -o diagram.dot"
+  opts.separator "  automograph automaton.yaml --direction TB --title 'My Automaton'"
+  opts.separator ""
+  opts.separator "Input file should be JSON or YAML with the following structure:"
+  opts.separator "  {\"name\": \"Automaton\", \"states\": [...], \"transitions\": [...]}"
+end
+
+parser.parse!
+
+input_file = ARGV[0]
+unless input_file
+  puts parser
+  exit 1
+end
+
+unless File.exist?(input_file)
+  puts "Error: File not found: #{input_file}"
+  exit 1
+end
+
+# Read input file
+begin
+  content = File.read(input_file)
+  data = case File.extname(input_file).downcase
+         when ".json" then JSON.parse(content)
+         when ".yaml", ".yml" then YAML.safe_load(content)
+         else
+           begin
+             JSON.parse(content)
+           rescue JSON::ParserError
+             YAML.safe_load(content)
+           end
+         end
+rescue => e
+  puts "Error parsing input file: #{e.message}"
+  exit 1
+end
+
+# Create model
+begin
+  model = Automograph::Model.from_hash(data)
+  model.instance_variable_set(:@name, options[:title]) if options[:title]
+rescue => e
+  puts "Error creating model: #{e.message}"
+  exit 1
+end
+
+# Determine output format
+format = options[:format]
+format ||= Automograph.send(:detect_format, options[:output]) if options[:output]
+format ||= :html
+
+# Render
+begin
+  output = Automograph.render(model,
+    format: format,
+    direction: options[:direction],
+    show_description: options[:show_description],
+    max_states: options[:max_states]
+  )
+rescue => e
+  puts "Error rendering diagram: #{e.message}"
+  exit 1
+end
+
+# Output
+if options[:output]
+  File.write(options[:output], output)
+  puts "Written to #{options[:output]}"
+
+  # Open in browser
+  if options[:open] && format == :html
+    case RUBY_PLATFORM
+    when /darwin/ then system("open", options[:output])
+    when /linux/ then system("xdg-open", options[:output])
+    when /mswin|mingw/ then system("start", options[:output])
+    end
+  end
+else
+  puts output
+end

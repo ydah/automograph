@@ -1,0 +1,51 @@
+# Ruby
+*.gem
+*.rbc
+/.config
+/.yardoc
+/_yardoc/
+/coverage/
+/doc/
+/InstalledFiles
+/pkg/
+/rdoc/
+/spec/reports/
+/test/tmp/
+/test/version_tmp/
+/tmp/
+
+# Bundler
+/.bundle/
+/vendor/bundle/
+/lib/bundler/man/
+
+# RSpec
+/spec/examples.txt
+
+# RubyGems
+Gemfile.lock
+
+# Editors
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/
+*.sublime-*
+
+# OS
+Thumbs.db
+
+# Logs
+*.log
+
+# Output files (optional - uncomment if you don't want to track generated examples)
+*.html
+*.dot
+*.mmd
+*.puml
+
+# RSpec
+.rspec
+.rspec_status
