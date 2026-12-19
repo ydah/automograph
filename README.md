@@ -1,24 +1,17 @@
-<div align="center">
-
-# Automograph
+<h1 align="center">
+  <a href="https://ydah.github.io/automograph/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  automograph
+</h1>
 
 <p align="center">
   <a href="https://rubygems.org/gems/automograph"><img src="https://img.shields.io/gem/v/automograph?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/automograph"><img src="https://img.shields.io/gem/dt/automograph?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="automograph.gemspec"><img src="https://img.shields.io/badge/Ruby-2.5%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 2.5.0"></a>
-  <a href="https://rubygems.org/gems/automograph"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+  <a href="https://rubygems.org/gems/automograph"><img src="https://img.shields.io/gem/dt/automograph?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/automograph/issues"><img src="https://img.shields.io/github/issues/ydah/automograph?style=flat-square&amp;label=issues" alt="Open issues"></a>
-  <a href="https://github.com/ydah/automograph/commits/main"><img src="https://img.shields.io/github/last-commit/ydah/automograph/main?style=flat-square&amp;label=last+commit" alt="Last commit"></a>
+  <a href="https://ydah.github.io/automograph/">Website</a> · <a href="https://ydah.github.io/automograph/reference/">Reference Guide</a> · <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#usage">Usage</a>
 </p>
-
-<p align="center">
-  <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#license">License</a> · <a href="#contributing">Contributing</a>
-</p>
-
-</div>
 
 A pure Ruby library for visualizing automata and state machines. Supports multiple output formats including Mermaid, GraphViz DOT, PlantUML, and interactive HTML.
 

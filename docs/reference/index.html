@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | automograph</title>
+  <meta name="description" content="Describe a machine once, then export it as Mermaid, GraphViz DOT, PlantUML or interactive HTML.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">automograph</a>
+    <a href="https://github.com/ydah/automograph">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">Basic Example</a>
+<a class="sub" href="#usage-2">From JSON</a>
+<a class="sub" href="#usage-3">With Options</a>
+<a href="#output-formats">Output Formats</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/automograph#readme">automograph README on main</a>. Check the <a href="https://rubygems.org/gems/automograph">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<h3 id="usage-1">Basic Example</h3>
+<pre><code class="language-ruby">require 'automograph'
+
+# Create a model
+model = Automograph::Model.new(name: &quot;Simple DFA&quot;)
+model.add_state(0, label: &quot;Start&quot;, initial: true)
+model.add_state(1, label: &quot;Middle&quot;)
+model.add_state(2, label: &quot;Accept&quot;, accept: true)
+model.add_transition(from: 0, to: 1, label: &quot;a&quot;)
+model.add_transition(from: 1, to: 2, label: &quot;b&quot;)
+model.initial_state_id = 0
+
+# Render to HTML
+html = Automograph.render(model, format: :html)
+File.write(&quot;diagram.html&quot;, html)
+
+# Or use render_to_file
+Automograph.render_to_file(model, &quot;diagram.html&quot;)  # Auto-detects format from extension
+Automograph.render_to_file(model, &quot;diagram.mmd&quot;)   # Mermaid
+Automograph.render_to_file(model, &quot;diagram.dot&quot;)   # GraphViz
+Automograph.render_to_file(model, &quot;diagram.puml&quot;)  # PlantUML
+</code></pre>
+<h3 id="usage-2">From JSON</h3>
+<pre><code class="language-ruby">json = {
+  name: &quot;LALR(1) Automaton&quot;,
+  states: [
+    { id: 0, label: &quot;State 0&quot;, initial: true, description: &quot;$accept → • S $end&quot; },
+    { id: 1, label: &quot;State 1&quot;, description: &quot;S → A • B&quot; },
+    { id: 2, label: &quot;State 2&quot;, accept: true, description: &quot;S → A B •&quot; }
+  ],
+  transitions: [
+    { from: 0, to: 1, label: &quot;A&quot;, type: &quot;shift&quot; },
+    { from: 1, to: 2, label: &quot;B&quot;, type: &quot;shift&quot; }
+  ]
+}
+
+model = Automograph::Model.from_hash(json)
+Automograph.render_to_file(model, &quot;output.html&quot;)
+</code></pre>
+<h3 id="usage-3">With Options</h3>
+<pre><code class="language-ruby">Automograph.render(model,
+  format: :html,
+  direction: :TB,              # Top to Bottom (default: :LR)
+  show_description: true,      # Show state descriptions (default: true)
+  highlight_accept: true,      # Highlight accept states (default: true)
+  highlight_initial: true,     # Highlight initial state (default: true)
+  max_states: 50,              # Limit number of states displayed
+  title: &quot;My Automaton&quot;        # Custom title
+)
+</code></pre>
+<h2 id="output-formats">Output Formats</h2>
+<ul>
+<li>HTML (Mermaid Embedded)</li>
+<li>Mermaid</li>
+<li>GraphViz DOT</li>
+<li>PlantUML</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/automograph">RubyGems</a>
+  <a href="https://github.com/ydah/automograph#readme">README</a>
+  <a href="https://github.com/ydah/automograph/issues">Issues</a>
+</footer>
+</body>
+</html>
